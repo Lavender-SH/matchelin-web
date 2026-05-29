@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="맛슐랭 - 지인·인플루언서의 해외 맛집까지 공유하는 맛집 지도 SNS">
+<meta property="og:title" content="MatChelin - Curators' Food Map">
+<meta property="og:description" content="Curators' restaurant picks, on SNS. Save spots from Yelp, Google Maps, Instagram in one tap.">
+<meta property="og:type" content="website">
+<title>MatChelin - 맛슐랭 · Curators' Food Map</title>
+<link rel="icon" type="image/png" href="icon.png">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#ffffff;
+  --text:#1a1a1a;
+  --text-secondary:#666;
+  --accent:#FFB800;
+  --border:#e5e5e5;
+  --card-bg:#fafafa;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0a0a0a;
+    --text:#f5f5f5;
+    --text-secondary:#aaa;
+    --border:#2a2a2a;
+    --card-bg:#1a1a1a;
+  }
+}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Pretendard","Hiragino Sans","Apple SD Gothic Neo",sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+.container{max-width:880px;margin:0 auto;padding:24px}
+.lang-toggle{text-align:right;font-size:13px;margin-bottom:24px}
+.lang-toggle button{
+  background:none;
+  border:1px solid var(--border);
+  color:var(--text-secondary);
+  padding:6px 14px;
+  border-radius:18px;
+  cursor:pointer;
+  font-size:13px;
+  margin-left:6px;
+  font-family:inherit;
+  transition:all .15s;
+}
+.lang-toggle button.active{
+  background:var(--accent);
+  color:#1a1a1a;
+  border-color:var(--accent);
+  font-weight:600;
+}
+.hero{text-align:center;padding:60px 0 40px}
+.hero .icon{
+  width:120px;
+  height:120px;
+  border-radius:28px;
+  margin-bottom:24px;
+  background:linear-gradient(135deg,#FFB800,#FF9500);
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  font-size:64px;
+  box-shadow:0 8px 32px rgba(255,184,0,0.3);
+}
+.hero h1{
+  font-size:2.4rem;
+  font-weight:800;
+  margin-bottom:12px;
+  letter-spacing:-0.02em;
+}
+.hero .subtitle{
+  font-size:1.1rem;
+  color:var(--text-secondary);
+  margin-bottom:36px;
+  max-width:560px;
+  margin-left:auto;
+  margin-right:auto;
+}
+.download-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  background:#000;
+  color:#fff;
+  padding:14px 28px;
+  border-radius:12px;
+  text-decoration:none;
+  font-weight:600;
+  font-size:16px;
+  transition:opacity .15s;
+}
+.download-btn:hover{opacity:0.85}
+@media (prefers-color-scheme:dark){
+  .download-btn{background:#fff;color:#000}
+}
+.features{
+  padding:60px 0 20px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:20px;
+}
+.feature{
+  padding:28px 24px;
+  background:var(--card-bg);
+  border:1px solid var(--border);
+  border-radius:18px;
+}
+.feature .emoji{font-size:2rem;margin-bottom:14px;display:block}
+.feature h3{
+  font-size:1.05rem;
+  margin-bottom:10px;
+  font-weight:700;
+}
+.feature p{
+  font-size:0.92rem;
+  color:var(--text-secondary);
+  line-height:1.55;
+}
+footer{
+  padding:48px 0 32px;
+  border-top:1px solid var(--border);
+  margin-top:80px;
+  text-align:center;
+  font-size:13px;
+  color:var(--text-secondary);
+}
+footer .links a{
+  color:var(--text-secondary);
+  text-decoration:none;
+  margin:0 10px;
+  transition:color .15s;
+}
+footer .links a:hover{color:var(--text)}
+footer .copyright{
+  margin-top:18px;
+  font-size:12px;
+  opacity:0.7;
+}
+.lang-en,.lang-ja{display:none}
+body.en .lang-ko,body.en .lang-ja{display:none}
+body.en .lang-en{display:revert}
+body.ja .lang-ko,body.ja .lang-en{display:none}
+body.ja .lang-ja{display:revert}
+@media (max-width:600px){
+  .hero h1{font-size:1.8rem}
+  .hero .subtitle{font-size:1rem}
+  .container{padding:20px 16px}
+}
+</style>
+</head>
+<body class="ko">
+<div class="container">
+  <div class="lang-toggle">
+    <button onclick="setLang('ko')" class="active" id="btn-ko">한국어</button>
+    <button onclick="setLang('en')" id="btn-en">English</button>
+    <button onclick="setLang('ja')" id="btn-ja">日本語</button>
+  </div>
+
+  <section class="hero">
+    <div class="icon">🍽️</div>
+
+    <h1>
+      <span class="lang-ko">맛슐랭</span>
+      <span class="lang-en">MatChelin</span>
+      <span class="lang-ja">MatChelin</span>
+    </h1>
+
+    <p class="subtitle">
+      <span class="lang-ko">지인·인플루언서의 해외 맛집까지 공유하는 맛집 지도</span>
+      <span class="lang-en">Curators' global picks, on SNS</span>
+      <span class="lang-ja">知人·インフルエンサーの海外グルメまでシェアするグルメマップ</span>
+    </p>
+
+    <a href="https://apps.apple.com/app/id6470218238" class="download-btn" rel="noopener">
+      <svg width="20" height="20" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true">
+        <path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/>
+      </svg>
+      <span class="lang-ko">App Store에서 받기</span>
+      <span class="lang-en">Download on the App Store</span>
+      <span class="lang-ja">App Storeでダウンロード</span>
+    </a>
+  </section>
+
+  <section class="features">
+    <div class="feature">
+      <span class="emoji">📍</span>
+      <h3>
+        <span class="lang-ko">공유 한 번이면 끝</span>
+        <span class="lang-en">One-tap save</span>
+        <span class="lang-ja">ワンタップで保存</span>
+      </h3>
+      <p>
+        <span class="lang-ko">구글맵·인스타·블로그에서 본 식당, 공유 버튼만 누르면 '가볼 곳'에 즉시 저장됩니다.</span>
+        <span class="lang-en">Spotted on Yelp, Google Maps, or Instagram? Hit Share and it lands in your wishlist.</span>
+        <span class="lang-ja">食べログ・Googleマップで見たお店、シェアボタンひとつで「行きたいお店」へ。</span>
+      </p>
+    </div>
+
+    <div class="feature">
+      <span class="emoji">⭐</span>
+      <h3>
+        <span class="lang-ko">맛잘알의 별점</span>
+        <span class="lang-en">Stars from curators</span>
+        <span class="lang-ja">美食家の星評価</span>
+      </h3>
+      <p>
+        <span class="lang-ko">지인·인플루언서·맛잘알이 매긴 진심 어린 별점을 따라가세요.</span>
+        <span class="lang-en">Follow honest ratings from friends, influencers, and curators you trust.</span>
+        <span class="lang-ja">知人・インフルエンサー・美食家がつけた本音の星評価を辿りましょう。</span>
+      </p>
+    </div>
+
+    <div class="feature">
+      <span class="emoji">🌏</span>
+      <h3>
+        <span class="lang-ko">전 세계 한 지도에</span>
+        <span class="lang-en">All on one global map</span>
+        <span class="lang-ja">世界中を一つの地図に</span>
+      </h3>
+      <p>
+        <span class="lang-ko">서울 노포부터 도쿄·파리·뉴욕 골목까지, 전 세계 어느 식당도 한 지도에.</span>
+        <span class="lang-en">From local hidden gems to spots in Tokyo, Paris, New York, and beyond.</span>
+        <span class="lang-ja">東京の老舗から大阪・京都、ソウル・パリ・ニューヨークまで一つの地図に。</span>
+      </p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="links">
+      <a href="privacy.html">
+        <span class="lang-ko">개인정보 처리방침</span>
+        <span class="lang-en">Privacy Policy</span>
+        <span class="lang-ja">プライバシーポリシー</span>
+      </a>
+      <span aria-hidden="true">·</span>
+      <a href="mailto:lavender662713@gmail.com">
+        <span class="lang-ko">문의</span>
+        <span class="lang-en">Contact</span>
+        <span class="lang-ja">お問い合わせ</span>
+      </a>
+    </div>
+    <div class="copyright">
+      © 2026 Seung Hyeon Lee. All rights reserved.
+    </div>
+  </footer>
+</div>
+
+<script>
+function setLang(lang){
+  document.body.className=lang;
+  document.documentElement.lang=lang;
+  ['ko','en','ja'].forEach(function(l){
+    document.getElementById('btn-'+l).classList.toggle('active',l===lang);
+  });
+  try{localStorage.setItem('matchelin-lang',lang)}catch(e){}
+}
+(function(){
+  var saved;
+  try{saved=localStorage.getItem('matchelin-lang')}catch(e){}
+  if(saved){setLang(saved);return}
+  var userLang=(navigator.language||navigator.userLanguage||'ko').toLowerCase();
+  if(userLang.startsWith('en'))setLang('en');
+  else if(userLang.startsWith('ja'))setLang('ja');
+})();
+</script>
+</body>
+</html>
